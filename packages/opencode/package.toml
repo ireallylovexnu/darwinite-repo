@@ -1,0 +1,12 @@
+name = "opencode"
+version = "2.5.1"
+description = "OpenCode AI coding agent (Darwin universal build for XNU)"
+license = "MIT"
+maintainer = "ireallylovexnu"
+homepage = "https://github.com/anomalyco/opencode"
+arch = ["x86_64", "arm64"]
+depends = []
+provides = ["opencode"]
+
+[install]
+prefix = "/usr"

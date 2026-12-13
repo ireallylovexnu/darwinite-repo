@@ -1,0 +1,12 @@
+name = "fastfetch"
+version = "2.72.0"
+description = "Fast system information tool (Darwin universal build)"
+license = "MIT"
+maintainer = "ireallylovexnu"
+homepage = "https://github.com/fastfetch-cli/fastfetch"
+arch = ["x86_64", "arm64"]
+depends = []
+provides = ["fastfetch", "neofetch"]
+
+[install]
+prefix = "/usr"

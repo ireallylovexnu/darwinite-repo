@@ -3,6 +3,20 @@ name = "darwinite"
 description = "Darwinite package repository"
 
 [[package]]
+name = "fastfetch"
+version = "2.72.0"
+description = "Fast system information tool (Darwin universal build)"
+license = "MIT"
+maintainer = "ireallylovexnu"
+homepage = "https://github.com/fastfetch-cli/fastfetch"
+path = "packages/fastfetch/fastfetch-2.72.0.dpm"
+sha256 = "506ddf6f37ef7433ef7de79209b9dd34abc128b685db2aa7ef349d3398a68c02"
+size = 1171380
+depends = []
+provides = ["fastfetch", "neofetch"]
+arch = ["x86_64", "arm64"]
+
+[[package]]
 name = "hello"
 version = "1.0.0"
 description = "Tiny hello-world program for Darwinite"
@@ -14,6 +28,20 @@ sha256 = "b08af98a2448cef395b62521509a54bbcbf7b1eb10dc9267031861a15f99474f"
 size = 233
 depends = []
 provides = ["hello"]
+arch = ["x86_64", "arm64"]
+
+[[package]]
+name = "opencode"
+version = "2.5.1"
+description = "OpenCode AI coding agent (Darwin universal build for XNU)"
+license = "MIT"
+maintainer = "ireallylovexnu"
+homepage = "https://github.com/anomalyco/opencode"
+path = "packages/opencode/opencode-2.5.1.dpm"
+sha256 = "1dd2333d09d9c6035b4700019532f001db9c30d2bd172d6af8823db34decfb52"
+size = 171981762
+depends = []
+provides = ["opencode"]
 arch = ["x86_64", "arm64"]
 
 [[package]]
