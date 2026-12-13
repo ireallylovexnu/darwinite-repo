@@ -18,13 +18,31 @@ def toml_array(items):
     return "[" + ", ".join(toml_str(x) for x in items) + "]"
 
 
+def req_str(data, key, manifest):
+    v = data.get(key)
+    if not isinstance(v, str) or not v.strip():
+        sys.exit(f"error: {manifest}: missing/invalid {key}")
+    return v
+
+
+def req_list(data, key, manifest, allow_empty=True):
+    v = data.get(key, [])
+    if not isinstance(v, list) or not all(isinstance(x, str) and x for x in v):
+        sys.exit(f"error: {manifest}: invalid {key}")
+    if not allow_empty and len(v) == 0:
+        sys.exit(f"error: {manifest}: {key} is empty")
+    return v
+
+
 def load_packages():
     out = []
     for manifest in sorted(PKGS.glob("*/package.toml")):
         data = tomllib.loads(manifest.read_text(encoding="utf-8"))
-        name = data["name"]
-        version = data["version"]
+        name = req_str(data, "name", manifest)
+        version = req_str(data, "version", manifest)
         folder = manifest.parent
+        if folder.name != name:
+            print(f"warning: {manifest}: folder {folder.name} != name {name}", file=sys.stderr)
         archives = sorted(folder.glob("*.dpm"))
         if not archives:
             sys.exit(f"error: {folder} has package.toml but no .dpm archive")
@@ -38,13 +56,13 @@ def load_packages():
         out.append({
             "name": name,
             "version": version,
-            "description": data.get("description", ""),
-            "license": data.get("license", ""),
-            "maintainer": data.get("maintainer", ""),
-            "homepage": data.get("homepage", ""),
-            "depends": data.get("depends", []),
-            "provides": data.get("provides", []),
-            "arch": data.get("arch", []),
+            "description": req_str(data, "description", manifest),
+            "license": req_str(data, "license", manifest),
+            "maintainer": req_str(data, "maintainer", manifest),
+            "homepage": req_str(data, "homepage", manifest),
+            "depends": req_list(data, "depends", manifest, allow_empty=True),
+            "provides": req_list(data, "provides", manifest, allow_empty=True),
+            "arch": req_list(data, "arch", manifest, allow_empty=False),
             "path": archive.relative_to(ROOT).as_posix(),
             "size": len(blob),
             "sha256": hashlib.sha256(blob).hexdigest(),
