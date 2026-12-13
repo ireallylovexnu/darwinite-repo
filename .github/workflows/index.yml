@@ -1,0 +1,23 @@
+name: index
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild index.toml
+        run: python3 tools/build-index.py
+      - name: Fail if index.toml is stale
+        run: |
+          if ! git diff --exit-code -- index.toml; then
+            echo "::error::index.toml is out of date; run tools/build-index.py and commit it."
+            exit 1
+          fi

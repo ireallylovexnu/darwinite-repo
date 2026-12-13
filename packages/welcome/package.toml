@@ -1,0 +1,12 @@
+name = "welcome"
+version = "1.0.0"
+description = "Darwinite welcome banner, depends on hello to demo dependency resolution"
+license = "MIT"
+maintainer = "ireallylovexnu"
+homepage = "https://github.com/ireallylovexnu/darwinite-repo"
+arch = ["x86_64", "arm64"]
+depends = ["hello"]
+provides = ["welcome"]
+
+[install]
+prefix = "/usr"
