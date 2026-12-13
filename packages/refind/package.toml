@@ -1,7 +1,7 @@
 name = "refind"
 version = "0.14.2"
-description = "rEFInd boot manager configuration for Darwinite"
-license = "BSD-2-Clause"
+description = "rEFInd boot manager (UEFI) with Darwinite boot entries"
+license = "GPL-3.0-or-later"
 maintainer = "ireallylovexnu"
 homepage = "https://www.rodsbooks.com/refind/"
 arch = ["x86_64", "arm64"]

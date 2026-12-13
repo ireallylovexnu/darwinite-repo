@@ -47,13 +47,13 @@ arch = ["x86_64", "arm64"]
 [[package]]
 name = "refind"
 version = "0.14.2"
-description = "rEFInd boot manager configuration for Darwinite"
-license = "BSD-2-Clause"
+description = "rEFInd boot manager (UEFI) with Darwinite boot entries"
+license = "GPL-3.0-or-later"
 maintainer = "ireallylovexnu"
 homepage = "https://www.rodsbooks.com/refind/"
 path = "packages/refind/refind-0.14.2.dpm"
-sha256 = "b29281362f132a2ed5ea9b1dedee99ddc88617f0e52a7b2863b0ddd8e54d9955"
-size = 717
+sha256 = "0fbdbdb19b1395a23ac90f58ab3489923b1add8cc2fcc78ca43adc274cecde5d"
+size = 923197
 depends = []
 provides = ["refind", "bootloader"]
 arch = ["x86_64", "arm64"]
