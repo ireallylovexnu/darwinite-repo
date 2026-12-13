@@ -1,0 +1,12 @@
+name = "refind"
+version = "0.14.2"
+description = "rEFInd boot manager configuration for Darwinite"
+license = "BSD-2-Clause"
+maintainer = "ireallylovexnu"
+homepage = "https://www.rodsbooks.com/refind/"
+arch = ["x86_64", "arm64"]
+depends = []
+provides = ["refind", "bootloader"]
+
+[install]
+prefix = "/"
