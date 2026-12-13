@@ -1,7 +1,7 @@
 name = "hello"
 version = "1.0.0"
 description = "Tiny hello-world program for Darwinite"
-license = "MIT"
+license = "BSD-2-Clause"
 maintainer = "ireallylovexnu"
 homepage = "https://github.com/ireallylovexnu/darwinite-repo"
 arch = ["x86_64", "arm64"]
